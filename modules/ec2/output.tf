@@ -1,3 +1,3 @@
 output "instance_id" {
-  value = aws_instance.ec2test.id
+  value = values(aws_instance.ec2test)[*].id
 }

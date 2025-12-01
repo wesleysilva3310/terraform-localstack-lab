@@ -1,4 +1,10 @@
+variable "ec2_names" {
+  type = list(string)
+  default = ["srv1", "srv2", "srv3", "srv4", "srv5", "srv6", "srv7", "srv8", "srv9", "srv10"]
+}
+
 resource "aws_instance" "ec2test" {
+  for_each = toset(var.ec2_names)
   ami = var.ami
   instance_type = var.instance_type
   availability_zone = var.azs
@@ -6,8 +12,9 @@ resource "aws_instance" "ec2test" {
   subnet_id = var.subnet_id
 
   tags = {
-    Name = var.instance_name
+    Name = each.key
   }
 
   user_data = var.user_data
+  
 }
